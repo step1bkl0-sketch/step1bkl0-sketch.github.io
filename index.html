@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANÉMONE</title>
+<meta name="claude:search" content="Site vitrine de l'œuvre littéraire ANÉMONE : univers de l'empire TARGAT, personnages et lecture des épisodes. Design noir et or avec touches de bordeaux, ambiance royale et cinématographique.">
+<style>
+:root{--bg:#07060a;--bg2:#0f0c10;--gold:#d4af37;--gold2:#f3dc8a;--wine:#6b0f1f;--txt:#e9e2d0;--mut:#9a9080;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:var(--serif);line-height:1.7;min-height:100vh;overflow-x:hidden}
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:rgba(7,6,10,.92);border-bottom:1px solid rgba(212,175,55,.25);backdrop-filter:blur(6px)}
+.logo{color:var(--gold);letter-spacing:.35em;font-size:1.1rem;text-decoration:none}
+nav{display:flex;gap:22px}
+nav a{color:var(--txt);text-decoration:none;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;padding:4px 0;border-bottom:1px solid transparent;transition:.3s}
+nav a:hover,nav a.on{color:var(--gold);border-color:var(--gold)}
+#burger{display:none;background:none;border:1px solid var(--gold);color:var(--gold);font-size:1.3rem;padding:2px 10px;cursor:pointer}
+@media(max-width:820px){#burger{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:18px 5vw;border-bottom:1px solid var(--gold)}nav.open{display:flex}}
+section{display:none;padding:110px 6vw 70px;max-width:1100px;margin:auto;animation:in .8s ease}
+section.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1,h2,h3{font-weight:normal;color:var(--gold);letter-spacing:.15em}
+h2{font-size:clamp(1.6rem,4vw,2.4rem);text-align:center;text-transform:uppercase}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);margin:12px 0 38px}
+.orn:before,.orn:after{content:"";height:1px;width:min(120px,22vw);background:linear-gradient(90deg,transparent,var(--gold))}
+.orn:after{transform:scaleX(-1)}
+#accueil{max-width:none;min-height:100vh;text-align:center;padding-top:0}
+#accueil.on{display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%,rgba(107,15,31,.55),transparent 62%),radial-gradient(ellipse at 50% 100%,rgba(212,175,55,.12),transparent 55%)}
+.crown{font-size:2.6rem;color:var(--gold);animation:glow 4s ease-in-out infinite}
+@keyframes glow{50%{text-shadow:0 0 22px rgba(212,175,55,.8)}}
+h1{font-size:clamp(2.6rem,12vw,7rem);letter-spacing:.3em;margin:10px 0 0 .3em;background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#8a6d1a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{max-width:560px;margin:10px auto 34px;font-style:italic;color:var(--mut);font-size:1.1rem;padding:0 5vw}
+.btn{display:inline-block;color:var(--gold);border:1px solid var(--gold);padding:12px 30px;text-decoration:none;letter-spacing:.25em;font-size:.8rem;text-transform:uppercase;background:transparent;cursor:pointer;font-family:var(--serif);transition:.3s}
+.btn:hover{background:var(--gold);color:#000}
+.genres{margin-top:34px;font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+p.lead{max-width:760px;margin:0 auto 18px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:30px}
+.card{background:linear-gradient(160deg,var(--bg2),#150a10);border:1px solid rgba(212,175,55,.3);padding:24px;position:relative;transition:.35s}
+.card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 8px 30px rgba(107,15,31,.5)}
+.card h3{font-size:1.15rem;margin-bottom:4px}
+.role{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#b4586a;margin-bottom:10px}
+.card p{font-size:.95rem;color:#cfc7b4}
+.card.star{border-color:var(--gold);box-shadow:0 0 24px rgba(212,175,55,.15)}
+.note{margin-top:30px;text-align:center;font-size:.85rem;color:var(--mut);font-style:italic}
+.ep{display:flex;gap:20px;align-items:center;cursor:pointer;margin-top:20px}
+.ep .n{font-size:2.6rem;color:var(--gold);min-width:70px;text-align:center}
+.ep h3{font-size:1.2rem}
+#lecture{max-width:760px}
+.tools{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.tools button{background:none;border:1px solid var(--gold);color:var(--gold);padding:6px 14px;cursor:pointer;font-family:var(--serif)}
+.tools button:hover{background:var(--gold);color:#000}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--wine),var(--gold));z-index:30}
+#texte{font-size:1.15rem;line-height:1.95}
+#texte p{margin-bottom:1.1em;text-align:justify;hyphens:auto}
+#texte h3{text-align:center;font-size:.95rem;margin:2.2em 0 1em}
+#texte h3:before{content:"❖ ";}
+.fin{text-align:center;color:var(--gold);letter-spacing:.3em;margin:40px 0 20px;font-style:italic}
+footer{text-align:center;padding:30px;color:var(--mut);font-size:.75rem;letter-spacing:.2em;border-top:1px solid rgba(212,175,55,.15)}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header>
+<a class="logo" href="#accueil">ANÉMONE</a>
+<button id="burger" aria-label="Menu">☰</button>
+<nav id="nav">
+<a href="#accueil">Accueil</a><a href="#univers">L'univers</a><a href="#personnages">Personnages</a><a href="#episodes">Épisodes</a><a href="#apropos">À propos</a>
+</nav>
+</header>
+
+<section id="accueil">
+<div class="crown">♛</div>
+<h1>ANÉMONE</h1>
+<div class="orn">◆</div>
+<p class="tag">Un empire réduit au néant. Quatre familles. Un garçon qui n'a pas sa place parmi eux.</p>
+<a class="btn" href="#episodes">Lire l'épisode 1</a>
+<div class="genres">Politique · Royaume · Développement · Fantastique</div>
+</section>
+
+<section id="univers">
+<h2>L'univers</h2><div class="orn">◆</div>
+<p class="lead">Dix ans en arrière, le grand empire de <b style="color:var(--gold)">TARGAT</b> était prospère et craint de tous en raison de sa puissance militaire et de son développement.</p>
+<p class="lead">Mais depuis un temps, il est difficile de voir un empereur trôner plus de deux ans : ils finissent souvent assassinés, ou laissent le trône par peur d'être la prochaine cible.</p>
+<p class="lead">L'empire est composé de quatre familles héritières, toutes voulant accéder au trône. Faute d'accord, un conflit interne éclate et devient une guerre de quelques mois.</p>
+<p class="lead">Elle prend fin de façon inattendue : une étoile, devenue boule de feu géante, tombe du ciel. La civilisation est réduite au néant, et les habitants perdent leurs enfants, leurs maisons, leur empire, mais aussi leur immunité.</p>
+<p class="lead">Deux ans plus tard, la majorité des habitants révèlent des capacités spéciales et uniques. Les savants l'expliquent ainsi : la boule de feu a fusionné avec le minerai présent dans presque tout l'empire, diffusant des gènes étrangers qui se sont mêlés aux nôtres et ont donné naissance à une nouvelle race.</p>
+<p class="lead">L'empire est alors balkanisé par les quatre branches, chacune contrôlant un territoire :</p>
+<div class="grid">
+<div class="card"><h3>NORTE</h3><div class="role">Branche de Raha</div><p>Royaume où se déroule l'épisode 1, avec son palais, sa reine Soa et son roi Xan.</p></div>
+<div class="card"><h3>OCCIDIA</h3><div class="role">Branche de Réginald</div><p>Famille de Réginald Occidia, qui scelle un accord de mariage avec Norte.</p></div>
+<div class="card"><h3>ESTIA</h3><div class="role">Territoire</div><p>L'un des quatre territoires issus de l'ex-TARGAT.</p></div>
+<div class="card"><h3>GAT</h3><div class="role">Territoire</div><p>L'un des quatre territoires issus de l'ex-TARGAT.</p></div>
+</div>
+<p class="note">Estia et Gat ne sont pas encore détaillés dans l'épisode 1. Complète leurs fiches au fil des épisodes.</p>
+</section>
+
+<section id="personnages">
+<h2>Personnages</h2><div class="orn">◆</div>
+<div class="grid">
+<div class="card star"><h3>RAHA</h3><div class="role">Personnage principal · Norte</div><p>Né de la branche NORTE, il vit au palais mais n'y a pas sa place, selon lui. Grand lecteur, il rêve d'être une étoile. Traité durement par la reine Soa, il garde le moral malgré tout. Frère ou demi-frère de Darwin, et demi-sœur d'Ashley dans ses propres mots.</p></div>
+<div class="card"><h3>DARWIN</h3><div class="role">Jeune prince de Norte</div><p>Fils de Xan et Soa. Frère ou demi-frère de Raha, il lui a fait du mal par le passé, s'en veut et promet de changer.</p></div>
+<div class="card"><h3>ASHLEY</h3><div class="role">Sœur ou demi-sœur de Raha</div><p>Proche de Raha, qu'elle cherche toujours. Elle est mariée à Réginald Occidia lors de la cérémonie qui scelle l'accord entre Norte et Occidia.</p></div>
+<div class="card"><h3>XAN</h3><div class="role">Roi · Norte</div><p>Père de Darwin, époux de Soa. Il conclut avec Réginald un pacte des chaînes. Impressionnant, il impose le respect à tous.</p></div>
+<div class="card"><h3>SOA</h3><div class="role">Reine · Norte</div><p>Autoritaire et sévère. Elle humilie Raha, et lui rappelle qu'elle n'est pas sa mère et ne le sera jamais.</p></div>
+<div class="card"><h3>JESSIE</h3><div class="role">Frontière Norte / Occidia</div><p>Amie de Cortex, vivant dans un petit village entre Norte et Occidia. Elle accepte la mission proposée par Réginald, voulant venger leurs camarades. Elle manie une lumière blanche.</p></div>
+<div class="card"><h3>CORTEX</h3><div class="role">Frontière Norte / Occidia</div><p>Ami de Jessie, méfiant face à la mission. Il porte toujours une tenue militaire, qui représente pour lui l'idéal qu'il voulait devenir. Il utilise lui aussi une lumière blanche.</p></div>
+</div>
+<p class="note">Fiches basées uniquement sur l'épisode 1.</p>
+</section>
+
+<section id="episodes">
+<h2>Épisodes</h2><div class="orn">◆</div>
+<div id="liste"></div>
+<p class="note">Nouvel épisode ? Voir le guide « Ajouter un épisode » dans le code, juste après la balise &lt;script&gt;.</p>
+</section>
+
+<section id="lecture">
+<div class="tools">
+<button onclick="location.hash='episodes'">← Épisodes</button>
+<div><button onclick="taille(-1)">A−</button> <button onclick="taille(1)">A+</button></div>
+</div>
+<h2 id="lt"></h2><div class="orn">◆</div>
+<div id="texte"></div>
+<div class="fin" id="fin"></div>
+<div style="text-align:center"><button class="btn" onclick="location.hash='episodes'">Retour aux épisodes</button></div>
+</section>
+
+<section id="apropos">
+<h2>À propos</h2><div class="orn">◆</div>
+<p class="lead"><b style="color:var(--gold)">ANÉMONE</b> est une œuvre littéraire mêlant politique, royaume, développement et fantastique. Son personnage principal est Raha, né de la branche Norte de l'ancien empire TARGAT.</p>
+<p class="lead">Ambiance : empire royal, pouvoir, mystère et héritage.</p>
+<div class="card" style="max-width:520px;margin:30px auto;text-align:center"><h3>L'auteur</h3><p>[Écris ici ton nom et ta présentation]</p></div>
+</section>
+<footer>♛ ANÉMONE · Tous droits réservés</footer>
+
+<script>
+/* ===== AJOUTER UN ÉPISODE =====
+Copie un bloc { ... } dans la liste EPISODES ci-dessous, après une virgule.
+- titre : le titre ; resume : une courte phrase
+- texte : ton texte entre des accents graves ` `
+  Sépare les paragraphes par une ligne vide.
+  Une ligne qui commence par "## " devient un sous-titre. */
+const EPISODES=[
+{titre:"Épisode 1",resume:"Le prologue de l'ancien empire, puis le mariage de Norte et Occidia.",texte:`Nous sommes dans une ère post apocalyptique même si j’abuse un peu mais le monde talque vous le connaissiez n’est plus que l’ombre de lui-même, je sais que ça date un peu, Alors nous voilà dix ans en arrières dans un grand empire nommé TARGAT, un empire prospère et craint de tous en raison de sa puissance militaire et de son développement.
+
+Mais une réalité paisse sur l’empire, depuis un temps il est difficile de voir un empereur trôner plus de deux ans, les empereurs finissent souvent par être assassiné et dans le meilleur de cas certains laissant le trône par peur d’être la prochaine ciblé.
+
+L’empire est composé de quatre familles héritières, tous voulant accéder au trône, après toutes ces morts, ils décidèrent de trouver un arrangement entre eux, mais comme on pouvait s’y attendre, ils n’ont pas pu se mettre d’accord, chacun de famille voulant être empereur en même temps alors un conflit interne éclatât.
+
+Un conflit qui se transformé rapidement en une guerre qui ne dura que quelques mois, elle a pris fin d’une manière inattendu, le monde entier l’a vu, on ne sait pas exactement qui était à l’origine delà, ni comment ça a pu tomber du ciel, mais je peux vous dire que c’était une étoile, plus elle se rapprochait de nos tête, plus l’étoile se transformer en une boule de feu géante, n’ayant aucun moyen de s’enfuir ou même de nous défendre, on s’est pris le truc.
+
+La bonne nouvelle est que la guerre opposant les quatre familles a pris fin suite à cela, et la mauvaise nouvelle…, toute la civilisation que nos ancêtres nous avaient laissée furet réduite au néant, nous avion perdu nos enfant, nos maisons, nous avions perdu ceux pourquoi nous nous battions, notre empire, mais aussi notre immunité.
+
+Deux ans après cette évènement, les habitants de l’ex empire ont eu des manifestations ou si vous préféré des capacités spéciales et uniques, elles se sont révélées chez la majorité des habitants, les savant ont expliqué cela, pour faire court la fameuse boule de feu géante n’avait pas simplement explosé mais une fois touché le sol elle avait aussi fusionné avec le minerais qu’on pouvait retrouver dans presque tout l’empire et cette fusion a diffusé des gènes étrangères qui se sont mêlé au notre et a donner naissance a cette nouvelle race
+
+Et avec ça la balkanisation de l’empire par les quatre branches et maintenant chacun de branche contrôle un territoire, l’ex TARGAT est maintenant divisé en NORTE, OCCIDIA, ESTIA et enfin GAT
+
+Notre MC ici c’est RAHA né de de la branche NORTE, pour plus d’infos lissé la story…
+
+## 1
+
+Sous un grand arbre on voit un jeune garçon allongé en train de lire un bouquin, c’est notre mc nul besoin de vous le présenter. On voit un autre type qui s’approche de lu.
+
+RAHA : arrête toi là, et fait demi-tour vieux, je n’ai pas la tête à tes conneries aujourd’hui, j’ai un bouquin à finir. Le type à qui raha parle se nomme Darwin son frère ou son demi-frère. DARWIN : (sourire) tu ne sais même pas ce que j’ai à te dire, pourquoi avec toi je passe toujours pour le salle type. RAHA : je ne pas envier de t’écouter. DARWIN : pourquoi t’es toujours sur les nerfs, suis là pour m’excuser, ça se voit pas, alors donne moi une chance, je demande que ça, me faire pardonner. RAHA : si tu tiens tant que ça à te faire pardonner alors laissemoi tranquille et vas tend.
+
+DARWIN : si c’est ce que tu souhaites alors… RAHA : oui laisse moi je besoin être seul. Le mec s’en va après les mots de raha, et quelques minutes après une fille s’approchait de lui, la meuf on va l’appeler Ashley, sa sœur ou sa demi sœur
+
+RAHA : [putain ils ne vont pas me lâcher aujourd’hui ou quoi]
+
+ASHLEY : salut… RAHA : pourquoi tu viens en courant et puis d’ailleurs qu’est ce que tu fais là? ASHLEY : en fait j’étais presque sûr que je te trouverai ici, et désolé pour Darwin, je lui donnerai la correction qu’il mérite, il va me voir celui-là, je veux lui… RAHA : ce bon je compris, mais toi t’est venu faire quoi ici ? ASHLEY : enfaite depuis le matin je ne te pas vu alors je te cherchais.
+
+RAHA : c’est touchant mais la maintenant j’ai vraiment, vraiment besoin d’être seule. ASHLEY : (d’une voix basse) ha…ok alors je te laisse, mais ne soit pas en retard pour le dîner
+
+## DANS LA FRONTIRE ENTRE (norte) ET (occidia)
+
+On voit deux hommes debout discuter sous une tente et une meuf assise, le premier type qu’on va nommer REGINALD et le second CORTEX et la meuf assise se nomme JESSIE.
+
+RÉGINALD : tu m’as toujours pas dit si t’étais ok avec les termes du marché CORTEX : (méfiant) dans l’ensemble le marché semble bon, enfaite trop bon à mon avis. RÉGINALD : et tu insinue quoi? Que ça cache quelque chose, et donc… Putain mais vous êtes tous taré dans le coin ou quoi, je te propose un marché qui pourrait te faire sortir toi et ta pote de cette saleté de vie que vous menait, si t’es pas intéressé bar toi, toute façon cette ville en regorge des types comme toi. CORTEX : ça vous a fait du bien hein, je n’imagine pas combien de temps vous vous reteniez. RÉGINALD : je dois avouer que oui, j’en avais marre de faire semblant, cette endroit est immonde, invivable… JESSIE : ce bon on a compris, et on accepte votre marché, on s’engage à tenir parole si vous le faites aussi.
+
+CORTEX : (surpris) attend quoi, on devrait prendre le temps d’y réfléchir et d’en discuter toi et moi, ensemble. JESSIE : je sais ce que tu penses, mais en écoutant ce qu’il nous propose j’ai tout suite compris que c’était notre chance, on a enfin l’occasion de le faire, c’est ce qu’on voulait non ? CORTEX : je sais, je n’ai pas oublié mais cette mission, ce n’est pas comme ceux qu’on fait d’habitude, c’est beaucoup trop dangereux, même pour nous. JESSIE : alors t’as la trouille, t’as peur hein et tu peux me dire de quoi t’as si peur exactement alors que la chance se présente à nous. RÉGINALD : désolé de vous interrompre dans ce moment émouvant entre vous mais je dois y’aller alors monsieur, madame au plaisir de vous revoir.
+
+## DE RETOUR À NORTE
+
+On voit une famille sur le point de passer à table
+
+SOA: (d’une ère autoritaire) qui est celle qui a préparé cette table, vous savait très bien que je ne supporter pas le piment alors pourquoi vous le mettait sur ma table. UNE SERVANTE (1) : désolé votre majesté, c’est surement la fautes de ses nouvelles, elles ne sont pas tout à fait adapter, je vous promets que ça ne vas plus se répéter. Et une de servante approche et retire le piment de sa table
+
+SOA : je n’ai que faire de vos excuses, trouvé moi la responsable et visé là sans attendre. [Si elles pèsent prendre ma place si facilement elles se trompent]
+
+Puis notre mc entre dans la pièce, s’approche de la table, tire une chaise et s’assoie.
+
+ASHLEY : (joyeuse) salut raha !! Puis on voit soa se lever et prendre un vert d’eau et le verse sur raha et raha se lève immédiatement et se met à s’excuser, xan voyant ça, sort de la table et quitte la pièce sans rien dire. SOA : je peux savoir ce que tu fais ici, qui…qui est celui qui ta dis que tu pouvais venir te mêler avec moi et mes enfants hein. RAHA : (d’une voix tremblante de peur) je suis vraiment désolé mère, je croyais que….SOA : (furieuse) et il ose me répondre en plus, que ce que tu croyais imbécile et écoute moi bien je ne suis pas ta mère, je ne serais jamais, maintenant sort d’ici en vitesse
+
+ASHLEY : mère comment pouvais vous agir ainsi,…SAO : toi tu la ferme, je sais que c’est toi qui la ramener ici, je m’occuperais de ton cas plus tard puis d’ailler ou est passé ton frère? Ashley furieuse quitte la table en courant et lance une phrase a sa mère en disant ‘’ vous n’avait qu’a le chercher vous-même ‘’ SAO : [je crois que je veux devenir foule dans cette maison]…et toi qui est resté planter la ne t’avais-je pas dit de sortir d’ici en vitesse et pourquoi tu me fixe ? T’a un truc à me dire ? RAHA : (d’une voix basse) je crois que je sais où il est. SOA : t’a dit quoi ? Hausses un peu ta voix je ne t’entends rien de ce que tu dis. RAHA : je disais que je savais ou il était. SOA : tu parles de qui de Darwin? RAHA : oui c’est bien ça je peux le retrouver. SOA : (elle le regarde avec dégout et lui dit de lui ramener son fils au plus vite sinon il aurait affaire à elle)
+
+## NOS LOINS DU ROYAUME DANS LA FRONTIERE ENTRE NORTE ET OCCIDIA
+
+La dernière fois je n’avais pas eu le temps de les présenter, mais voilà pour un petit topo; Jessie et cortex sont amis et ils vivent dans un petit village entre norte et occidia.
+
+JESSIE : (sourire taquin) salut cortex tu matte quoi ?, c’est un truc dégelasse? CORTEX : lâche moi tu veux. JESSIE : t’es encore fâché après moi c’est ça, tu sais je suis bien consciente que n’aurai pas dû accepter cette mission comme ça sans qu’on puisse en parler ensemble cet après-midi. Mais c’était l’occasion qu’on cherchait depuis longtemps, c’était ce qu’on voulait non. Ou alors t’as oublié, t’es passé à autre chose. CORTEX : comment je pourrais oublier,…mais cette mission m’a l’ère louche, et si on faisait une erreur Jessie. JESSIE : mais y’a rien de louche t’es juste trop parano, tout vas bien se passer CORTEX : quoi?? Donc pour toi cette mission a l’ère normal ce ça,… déjà l’effet qu’on doit profiter de son mariage pour voler un vulgaire ta de ferraille dans une salle quasi impénétrable, ou on est sûr à 100% de se faire prendre. On n’est surement pas le mieux qualifié pour cette mission.
+
+JESSIE : mais ton Gars-là, il a dit qu’il s’occupait de tout, nous tout ce qu’on aura à faire ce de suivre ses instructions à la lettre. Il sait ce qu’il fait et nous en plus de la récompense on peut enfin venger nos camarades, on a enfin cette chance CORTEX : mais ça changera quedal cette vengeance, on se sentira pas mieux après l’avoir fait, ça vaut pas le coup de risquer nos vies, des gens sont morts mais nous ont est encore là, on peut profiter de cette chance qu’on a, tu ne vois donc pas la chance qu’on a. JESSIE : c’est donc ce que tu penses vraiment,…mais je sais que tu te trompais. S’il faut j’irais seul. (La pauvre meuf se met à pleurer) mais écoute moi, tu ne peux pas me laisser tomber, pas après tout ce qu’on a traversé, je te demande de le faire au moins pour moi.
+
+Le mec la prend dans ses bras et essuie ses larmes CORTEX : désolé si je te blessé, on en reparlera demain matin, il est tard. Sans un mot elle s’en va dans sa chambre. CORTEX : toi aussi fait des beaux rêves.
+
+## PLUS LOINS DANS LE ROYAUME DE NORTE
+
+On aperçoit Raha en train de mater le ciel sur le bord d’une rivière oublient presque ce qui pourrait lui arriver s’il oser rentrer seul. RAHA : [J’aimerais bien être une étoile. Pouvoir briller dans le ciel comme ils les font, ça doit être hyper chouette (petit sourire).
+
+Pendant qu’il s’imaginer être une boule de gaz, du bruit ou une voix se fait entendre il se lève et vas voir qui s’était et deviner qui il trouve. Darwin bien sûr, Si vous ne savez pas toujours qui c’était, laisser-moi vous le présenter.
+
+DARWIN jeune prince du royaume de NORTE fils de XAN et SOA.
+
+Bref poursuivons, raha le retrouve bel est bien et au lieu de rentrer direct ils se sont posé et ils se sont mis pas papoter. DARWIN : (étonné) toi aussi tu connais l’existence de cet endroit, j’y viens souvent (il sourit). RAHA : ouais j’avoue que c’est un endroit magnifique surtout à cet heure de la soirée [il fait quoi la, il n’est pas comme d’habitude] DARWIN : ce bien ce que je me disais aussi,… raha, si ça ne te dérange pas j’aimerais te poser une question RAHA : tu peux y’aller.
+
+DARWIN : tu sais suis pas aveugler de la façon donc mère te traite, Mais je ne peux pas n’ont plus dire que j’ai été un ange avec toi. Comment tu fais pour garder le moral, comment t’arrive à tenir le coup, comment tu peux encore me parler normalement après tout le mal que je te fais… puis il se met à chialer RAHA : (avec un petit sourire au coin) tu sais y’a des villages non loin d’ici où beaucoup d’enfant de mon âge n’ont pas un endroit où dormir, ni même de quoi manger ou boire. Alors dire que je reste impassible ne pas tout à fait vrai, suis humain et comme tout être humain j’ai des moments de faiblesse ou je flanche, le truc ce que je sais très bien que ma place ne pas parmi vous, suis pas de votre rang alors le simple fait de vivre dans ce royaume, dans le palais au chaud est pour moi un privilège.
+
+DARWIN : c’est vraiment comme ça que tu vois les choses alors, et en vrai je ne sais même pas quoi dire, je me sens coupable de tellement de chose et je ne peux pas m’empêcher de culpabilisé. Je peux juste te promettre une chose… RAHA : ce ne pas à moi que tu dois faire une promesse mais à toi-même. Je tenais aussi à m’excuser pour aujourd’hui j’ai été trop dur avec toi et… Darwin lui coup la parole. DARWIN : t’as pas à t’excuser, je t’assure RAHA : (sourire) t’es un type bien DARWIN : croit moi je vais changer, je ferais des efforts… RAHA : alors je plus qu’à prier pour que cette fois ça arrive pour de vrai [il a l’air d’être sûr de lui cette fois],…putain j’avais oublié que je devais te ramener, je vais me prendre un savon c’est sûr. Aller on rentre il est tard. DARWIN : (d’une ère joyeuse) j’arrive…
+
+Le jour suivant on est se retrouve chez nos deux amis Jessie et cortex
+
+Devant un grand comptenaire on aperçoit un type qu’on va appeler SOUL qui toque a la porte de cet comptenaire.
+
+Puis Jessie qui dormais se réveil en entendant le bruit et vas voir qui s’était JESSIE : (d’une voix fatigué) non mais qui sait ce malade qui dérange les gens a quatre heure du mat. elle arrive devant la porte elle l’ouvre et vois le type. SOUL : (avec un sourire) salut Jessie bien dormit? JESSIE : tu te fou de ma gueule?, tu viens toquer cher moi a quatre heure comme un malade et t’a le culot de me demande si j’avais bien dormit. SOUL : (d’une ère plaisantin) avant que tu me tue, dit a cortex qu’il est déjà l’heure pour…je ne sais même pas si c’est l’heure pour lui de faire quoi, il m’avait juste chargé de venir le réveil a cet heure précise. [Je peux enfin mourir en paix] JESSIE : arrête ton cinéma soul tu me soule à force,…tu peux te casser maintenant je veux me charger du reste. SOUL : ok a plus.
+
+Elle rentre et ferme la porte. CORTEX : c’était qui… ? JESSIE : pourquoi t’a dit à soul de te réveiller à quatre heure et pourquoi tu lui dis a lui ? CORTEX : tu ne vas pas me prendre la tête pour ça. Écoute on ne va pas débuter la journée avec des disputes comme hier, et tu sais pourquoi parce qu’aujourd’hui on va a un mariage. JESSIE : (elle sourit légèrement) suis vraiment content que t’es finis par accepter je ne sais ce que j’aurais fait sans toi. Puis le mec sort du lit et vas à la douche et quelques minutes après il ressort et s’habille. JESSIE : désolé mais je ne te jamais demandé, pourquoi tu t’habilles toujours en tenue militaire, t’en ai plus un depuis longtemps alors pourquoi tu continues de faire comme si t’en été toujours un. CORTEX : (petit sourire au coin) pour moi cette tenue représente un idéal, celui que je voulais devenir, ça me rappelle celui que j’étais. JESSIE : (sourire taquin) donc c’est à cause d’un rêve de gamins que tu portes toujours cette vestiges du passé, t’es chelou en fait… [Ça lui va toujours aussi bien] CORTEX : euh mais c’est toi qui a voulu savoir,… bref vas te préparer on part dans quelques heures. JESSIE : oui chef.
+
+## De retour chez nous, enfin chez Raha
+
+ASHLEY : (sourire) t’es pas comptant pour moi ?…, tu devrais sourire plus souvent ça te ferais pas du mal au contraire ça te vas bien. RAHA : ouais mes sincères félicitations à toi chers grande sœur, t’es complante maintenant ou tu veux que je le dis avec un sourire. ASHLEY : (inquiet) tu m’en veux, ce dernier temps tu ne veux plus me parler, pourquoi ? RAHA : tu me veux quoi encore, déjà pourquoi t’est dans ma chambre, si mère sait que t’est là j’aurais des problèmes alors stp part. ASHLEY : c’est à cause du mariage c’est ça ? Tu sais ce mariage…RAHA : je ne veux rien savoir de tout façon ça ne m’interesse pas. ASHLEY : je sais qu’on s’était promis d’être toujours là l’un l’autre, mais… RAHA : (d’une ère colérique) mais quoi.., tu ne vas pas me faire quoi que t’avais pas le choix, on a toujours le choix ok alors maintenant vas t’en.
+
+ASHLEY : (en pleurs) crois moi je suis vraiment désolée, je fais tout ce que je pouvais pour empêcher le mariage je t’assure, tu sais très bien que je tien beaucoup à toi, et que je ferai n’importe quoi pour toi… [Il ne me pardonnera jamais c’est sur] RAHA : alors fuyons cette vie ensemble, toi et moi on ira loin de ses royaumes, on aura notre petite vie tranquille. ASHLEY : désolé mais je ne peux pas, on ne peut pas faire ça, tu le sais très bien…
+
+RAHA : c’est bon je comprends t’as que des paroles en l’air en fait de compte… [Tous les même] Raha se lève du lit voulant sortir de la chambre et la meuf l’attrape par ses vêtements et le titre vers elle, les deux se fixe un regard et ils s’embrassent. RAHA : (géré) tu…, tu devrais aller, sinon ils vont se mettre à te chercher. ASHLEY : (elle aussi gêné) ouais c’est vrai t’as raison. RAHA : et j’allais oublie, t’es magnifique [putain je le vraiment dis] ASHLEY : Merci la meuf sort de la chambre du gars et dans le couloir elle croise sa mère. SOA : tu es tellement ravissante ma chérie avec, la robe te vas à ravir,… Mais j’y pense où t’étais passée ? ASHLEY : (en panique) j’étais… En fait j’étais allée voir si tout se passe bien… Tu sais la cérémonie [elle ne va jamais gober ça] SOA : (étonné) hein!! Mais j’ai demandé à des servantes de te chercher,… bref ce n’est pas important, c’est l’heure d’y aller ils sont déjà là, ils nous attendent.
+
+Notre type Raha qui est resté bloqué sur cet baisé et il se met à s’imaginer des *** désolé mais notre studio d’admet pas des cochonneries. Alors SOA et ASHLEY se rendent dans une salle ou on y voit trois personnes à l’intérieur, j’aimerais bien vous les présenter mais flemme.
+
+Ils s’assoient et une autre personne entre dans la pièce LE TYPE QUI EST EN RÉALITÉ UN PRÊTE : bon je crois qu’on est au complet, on peut commencer ; la raison de notre présence ici est connu de tous donc nul besoin de s’éterniser la déçu, les termes de l’accord sont très clair, si personne s’y oppose alors les deux champs peuvent avancer à quand je les ferais savoir.
+
+Mr. REGINALD OCCIDIA, veille avancez. L’un des types qui était dans la pièce se lève et avance vers le prêtre. LE PRETRE : prenez ma main gauche,…à présent j’appelle Mr. XAN NORTE, veillez-vous avancer vers moi et prenais ma main droite.
+
+LE PRÊTRE dit haut et fort SUKISA, puis de ses mains une lumière noire avec une illusion épaisse des chaînes en sort entourant ses deux mains.
+
+Pendant ce temps dans la même pièce. ASHLEY : [qu’es ce que je fais là, que ce qui m’a pris de l’embrasser…] SOA : [elle va bien Ashley, qu’est ce qu’elle a à hocher la tête comme ça] on est reparti.
+
+LE PRÊTRE : vous pouvez retirer vos mains et retourner vous asseoir. REGINALD : (d’une ère sérieux) vous savez ce qui arrivera si vous ne respectez pas notre accord. XAN : nul craint, vous oubliez qu’on a conclu un pacte des chaînes comment veux-tu que je vous double avec ça… RÉGINALD : d’accord je m’en remets à vous… Et j’oubliais, voilà ANAÏS, Elle est mon assistante personnelle au cas où vous vous posiez des questions ANAÏS : (elle se lève et courbe la tête) mes salutations, je suis honoré de faire votre connaissance à tous. XAN : hum!! Le boug ne la regarde même pas et se tourne pour s’asseoir directement ANAÏS [il est impressionnant, même le compte tremble devant lui]
+
+SOA : si vous le voulez bien on doit commencer la cérémonie, les invités nous attendent. Ils quittent la pièce et se rendent dans une autre, et dans celle si y’a au moins de la bouffes. ASHLEY [je crois que je vais devenir foule, déjà que j’arrête de penser à lui enfin… bref je dois me concentre sur mon mariage, maintenant je suis engagé même si c’est ma première fois de le voir, celui qui va devenir mon marie]
+
+Arrivé dans l’autre pièce, les invités étaient déjà là et à leurs entré ils se lèvent, Réginald et Ashley se rendent directement vers un autre prêtre qui les attendaient depuis.
+
+LE PRÊTRE : aujourd’hui est un grand jour pour nous peuple de la grande famille norte, un grand jour pour notre grand royaume et pour ses jeunes amoureux… Alors Réginald occidia voulait vous prendre Ashley norte comme épouse de l’aimer et de le cherire pour le meilleur et pour le pire ? RÉGINALD (petit sourire au coin) si je le veux. LE PRÊTRE : Ashley norte accepté vous de prendre Réginald occidia comme époux, de l’aimer et de le cherire pour le meilleurs et pour le pire ASHLEY : (l’ère indifférent) oui je le veux.
+
+LE PRÊTRE : par les pouvoirs qui me m’ont été récemment conférés je vous déclare marie et femme,… Vous pouvez embrasser la mariée le boug la matte et la tien par le menton et Bamm ils s’embrassent {désolé je n’avais pas d’inspis pour un bon baissé},… Sous les acclamations de la foule un bruit retentit, un gros boum qui a fait bouger la pièce et la panique se installée.
+
+Mais pause il est passé où notre mc ? Pour le savoir retournons quelques heures en arrière, on est dans la chambre de Raha après s’être embrassé avec sa sœurette.
+
+RAHA : [bon ça ne peut pas être si pire que ça, bah c’est ta sœur vx comment c’est pas pire ? non rectification elle est ma demi sœur ! elle reste quand même ta sœur si , bon on vas dire que c’était sous le coup de l’émotion puis c’est elle qui m’a embrassé,… bref je veux faire comme si rien ne s’était passé, mais n’en pêche, ses lèvres étaient si légères et si douces, et wow on se calme là, c’est ta sœur et un point c’est tout il se passera rien entre vous et de toute façon elle se marié à un Aristo] (en murmurant) Elle n’a pas tenue sa promesse << Ashley : même si tout le monde t’abandonne sache que moi je te soutiendrai toujours et je serai toujours là pour toi,…je ne t’abandonnerai jamais >> RAHA : (ère abattue) tous les mêmes ?... [À force je m’habitue] puis quelqu’un toque à sa porte, il se lève du lit et essuie ses larmes puis il ouvre la porte. RAHA : vous me voulez quoi ? LA PERSONNE QUI EST EN FAIT UNE DES SERVANTS DU PALAIS : sa majesté la reine soa m’a dit de vous transmetre ceci,… ne sort surtout pas de la journée en raison de la cérémonie. [Putain je n’allais quand même pas lui dire tout ce qu’elle m’avait de lui dire, elle est sans cœur cette dame…] RAHA : c’est n’est que ça ?, vous pouvez aller alors. LA SERVANTE : [Il a l’ère de plutôt bien le prendre] on vous apportera de quoi manger et de quoi boire. la meuf se casse et Raha ferme la porte.
+
+RAHA : [ça tombe bien je n’avais pas l’intention d’assister à ce mariage,.. oh putain j’avais oublié que je devais rendre le livre que j’avais prêté ils est presque que 11h le vieux va me passer un savons si je ne rend pas avant 11h, en plus je l’ai pas fini, tout ça c’est de la faute de Darwin j’aurais pu le finir hier, et merde comment je veux faire avec cette vipère qui ne veut pas que je sorte, bon je sais ce que je veux faire] le boug sort la tête de la chambre et heureusement pour lui y’avait personne, il sort et ferme la porte de sa chambre et se met à courir et après quelques minutes il arrive dans la librairie du palais il entre et trouve un mec entrain de lire un bouquin assis derrière le comptoir.
+
+LE MEC DE LA LIBRAIRIE : qu’es ce que tu fais ici raha et pourquoi tu transpire comme ça ? RAHA : (sourit bêtement) non c’est rien, je devais rendre le livre que j’avais prêté y’a deux jours. LE MEC DE LA LIBRAIRIE : (étonné) donc tu dit que tu dois rendre un livre que t’avais prêté y’a deux jours ? RAHA : effectivement LE MEC DE LA LIBRAIRIE : et il est passé où le livre que tu devais rendre ? Raha se rend compte que dans son plan pour sortir sans se faire prendre il n’avait pas inclue le livre.
+
+RAHA : [putain que suis con, comment je pu l’oublier, je ne peux pas faire d’avantage de vas et viens, bon peut être que je panique pour rien et le type à l’air de comprendre peut être qu’il va laisser passer pour cette fois,…ouais il comprendra] Euh en fait… LE MEC DE LA LIBRAIRIE : (il regarde sa montre et sourit) dans deux minutes il sera 11h et tu sais comment je suis avec ceux qui rendent les livres en retard. Le mec continue sa lecture, Raha n’ayant pas d’autre choix que de rentrer prendre le livre et le ramener, il sort et guette à nouveau et toujours rien à l’horizon et il se met encore à courir, en courant il voit deux silhouettes blizzards dans un couloir en diagonale de la sienne, mais il ne prête pas attention et continue son chemin mais quelques secondes après il s’arrête et décide de retourner sur ses pas, il prend le fameux couloir ou il venait d’apercevoir des gens blizzards. Cette fois il marche sur la pointe des pieds, il avance et voit belle est bien des types louche, deux personnes pour être exacte, un homme et une femme. Devant l’entrée d’une des pièces du palais et ils entre quelque munîtes après. RAHA : [qui sont ses gens, et l’autre avec sa tenue militaire qui n’est même pas celle du royaume, c’est peut-être des militaires du royaume voisin, ou peut être juste des voleurs,… je devrais appeler les gardes non, mais une minute ils sont passés où les gardes, j’en ai vue aucune depuis que je longe c’est couloir, non plutôt depuis que suis sortie de ma chambre,… attend ses types n’ont quand même pas neutralisé tous les gardes ,… Non je ne crois pas, bon vu que ne peux alerter aucun gardes je vais les suivre discrètement et voir ce qu’il manigance.
+
+Il se dépêche de longer le couloir et arrive près de la porte et voit les deux types qui sortent de la pièce avec un engin rouillé, genre une bouteille de gaz que l’un de type tenait d’une main. Raha qui était resté discrètement cacher derrière un pilier près de la porte voit la clef de sa chambre glisser de sa poche, bref il se fait repérer et comme un homme il se dit au lieu qu’ils viennent me chercher il se décide de les confronter directement.
+
+RAHA : (on voyait clairement de la peur dans ses yeux) rendez immédiatement cet objet même si je ne sais ce que c’est, mais vous allez le rendre bande de voleurs. LES PREMIERS TYPE : (étonné) [hum, comment il a fait pour arriver jusqu’ici] bon c’est ne pas si grave. Jessie occupe-toi de lui. JESSIE : pourquoi lui il ne dort pas, oh Oô, ça veut dire que le sort de ton pote se disciple déjà. CORTEX : alors on doit faire vite, débarrasse toi de lui au plus, il ne doit y avoir aucun témoins.
+
+JESSIE : désolé mon pote mais tu vas devoir faire un gros dodo. Jessie, d’un simple pas elle était devant raha , Raha surpris et n’ayant pas le temps de faire quoi que ce soit Jessie le frappe un coup de poing sur le visage qui le propulse et il s’en vas s’écraser au sol, et une fois de plus avant même qu’il ait le temps de se relever la meuf était déjà derrière lui, elle lui donne cette fois un coup de pied et Raha vas aller s’écraser près de l’autre type.
+
+LE TYPE : je n’aime pas quand tu t’amuses au lieu de faire ce qu’on te demande, n’oublie pas qu’on a des ordres et qu’on a plus beaucoup de temps. JESSIE : t’es trop coincé cortex, ils sont tous entrain de manger et de boire à l’heure qu’il est puis ton type là il s’occupe du roi non alors on peut s’amuser non, même si son sort d’endormissement ne fonction plus. Raha se relève. RAHA : qu’à veux vous fais aux gardes et qui êtes-vous bordel… cortex qui en avait marre le frappe avec l’engin qu’il avait en main, raha tenta de l’arrêter mais juste en l’effleurant il ressent comme un courant qui a circulé tout son corps et en une fraction de second d’une main il bloque l’engin. Cortex essayant de le tirer vers lui sans succès, il y met sa force mais toujours rien. JESSIE : Euh il t’arrive quoi cortex, je rêve ou t’arrive pas à le reprendre (elle éclate de rire) CORTEX : je crois qu’il a perdu connaissance. JESSIE : sérieux ? Puis quelques secondes après, une lumière blanche entoure la main de cortex et reprend l’engin à Raha.
+
+JESSIE : t’es allé jusqu’à l’utiliser,… bon si tu t’y mets alors je me lance aussi je veux laisser un petit cadeau d’adieux à notre ami ici présent, à son réveil il sera peut-être au paradis. Puis une lumière blanche apparaît dans tous son corps et elle se concentre en un point, elle crée une boule de lumière blanche, elle entre dans la pièce et sort avec des bijoux et le fait porter à Raha. CORTEX : si t’as fini de jouer on peut partir, les gardes ne vont pas tarder à se réveiller. JESSIE : ouais on peut dire que je me suis bien amusée, on peut aller maintenant. Il se casse en courant et quelques minutes après la boule blanche se met à gonfler et enfin elle éclaté créent un gros boum.
+
+De retour au présent, après le bruit de l’explosion la panique s’est installée et les personnes importantes furent évacuées.
+
+Xan prends son fils Darwin et avec l’aide de certains autres gardes dans la salle ils sortent de la salle, et vont aller voir ce qui se trame.
+
+XAN : [c’est quoi cette blague, c’est cet enfoiré de Reginald, non il n’oserait pas…] arrêtez-vous tous ils s’arrêtent mais sans comprendre pourquoi
+
+DARWIN : pourquoi je ne vois aucun garde,… [C’est très bizarre qu’ils disparaissent tous ainsi] XAN : on se disperse, fouille toutes les pièces je crois que celui qui a créé l’explosion utilise aussi un sorte d’endormissement, les gardes pourrais être n’ importe où alors trouvez les, et une équipe avec moi on va trouver celui qui est l’origine de tout cas. GARDE 1 : que d’autres viennent avec moi, on va aller voir de cet côté. Ils se séparent en prenant des couloirs différents.
+
+XAN : Darwin tu viens avec moi, on va prendre ce couloir. DARWIN : je vous suis père quelques minutes après notre mc se réveille après être passé à tabas, il remarque les énormes chaînes en or sur son cou, ne comprenant pas ce qui se passais vu que il est toujours sous le choc et il tente de les enlever de son cou mais en les touchent une lumière blanche apparaît de ses mains créant une boule qui explose presqu’instantanément. Après ça Il ouvre les yeux et lève la tête, devant lui se tenait Darwin et XAN.
+
+RAHA : (joyeux) vous les avez retrouvé hein, suis vraiment content que vous soyez là. Les deux le regardent avec une ère méfiant, ils restent sur leurs gardes malgré tout. XAN : [Alors comme ça serais lui ?,… Non Il n’aurait pas pu neutraliser tous ses gardes à lui seul, non je ne peux pas le croire, mais c’est qu’on vient de voir c’était bien une explosion non, c’est bien lui qui l’a créé même si elle n’avait pas la même puissance que la précédente mais on l’a bien vu, j’ai le bien vu, sans oublier les bijoux qu’il porte sur son cou, des bijoux!! Merde…] xan court et entre dans la salle se met à chercher, à fouiller la salle pendant ce temps Darwin est toujours sur ses gardes avec Raha.
+
+DARWIN : (d’une voix tremblante) tu veux bien me dire ce que tu fais avec tout ces bijoux sur ton coup, et qu’es ce qui est arrivé aux gardes, surtout depuis quand tu crées des explosions toi ?
+
+Raha n’ayant même pas le temps de répondre.
+
+XAN : (furieux mais aussi inquiet) il est passé où?...ou tu l’as mis ?... Je ne le vois pas,… tu veux bien me dire où il passait bordel Xan, sort de la pièce et avec brutalité soulève Raha et se met à le secouer RAHA : (peur) je veux,… je veux tout vous expliquer, c’est pas moi, vous devait me croire je ne l’ai connais pas je vous assure , il étaient là c’est eux qui l’ont pris , c’est forcément eux , moi je n’ai rein fait, croyais moi il se met à pleurer et cette fois ci une lumière rouge sort de tout son corps et explose instantanément et puis le noir total.`}
+];
+
+/* ===== Affichage ===== */
+const $=id=>document.getElementById(id);
+const liste=$('liste');
+EPISODES.forEach((e,i)=>{
+ const d=document.createElement('div');d.className='card ep';
+ d.innerHTML='<div class="n">'+(i+1)+'</div><div><h3></h3><p></p></div>';
+ d.querySelector('h3').textContent=e.titre;d.querySelector('p').textContent=e.resume;
+ d.onclick=()=>location.hash='ep'+(i+1);liste.appendChild(d);
+});
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function lire(i){
+ const e=EPISODES[i];if(!e){location.hash='episodes';return}
+ $('lt').textContent=e.titre;
+ $('texte').innerHTML=e.texte.split(/\n\s*\n/).map(b=>b.startsWith('## ')?'<h3>'+esc(b.slice(3))+'</h3>':'<p>'+esc(b)+'</p>').join('');
+ $('fin').textContent='— À suivre… —';
+}
+let fs=1.15;
+function taille(d){fs=Math.min(1.7,Math.max(.9,fs+d*.1));$('texte').style.fontSize=fs+'rem'}
+function route(){
+ let h=location.hash.slice(1)||'accueil',m=h.match(/^ep(\d+)$/),id=h;
+ if(m){lire(+m[1]-1);id='lecture'}
+ if(!$(id)){id='accueil'}
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+ const nv=m?'episodes':id;
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+nv));
+ $('nav').classList.remove('open');window.scrollTo(0,0);
+}
+$('burger').onclick=()=>$('nav').classList.toggle('open');
+addEventListener('hashchange',route);
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%'});
+route();
+</script>
+</body>
+</html>
